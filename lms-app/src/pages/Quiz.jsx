@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { courses, PASS_MARK } from '../data'
+import { PASS_MARK } from '../data'
 import { useLMS } from '../context/LMSContext'
 import NotFound from './NotFound'
 
 export default function Quiz() {
   const { courseId } = useParams()
+  const { state, courses, saveScore, progressOf } = useLMS()
   const course = courses.find((c) => c.id === courseId)
-  const { state, saveScore, progressOf } = useLMS()
   const [answers, setAnswers] = useState({})
   const [result, setResult] = useState(null) // { correct, total, percent }
   const [error, setError] = useState('')

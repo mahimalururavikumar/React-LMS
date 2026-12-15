@@ -1,12 +1,11 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { courses } from '../data'
 import { useLMS } from '../context/LMSContext'
 import NotFound from './NotFound'
 
 export default function Lesson() {
   const { courseId, lessonId } = useParams()
   const navigate = useNavigate()
-  const { state, enroll, toggleLesson } = useLMS()
+  const { state, courses, enroll, toggleLesson } = useLMS()
 
   const course = courses.find((c) => c.id === courseId)
   const index = course?.lessons.findIndex((l) => l.id === lessonId) ?? -1

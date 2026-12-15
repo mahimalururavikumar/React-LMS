@@ -2,20 +2,29 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLMS } from '../context/LMSContext'
 
-const links = [
+const baseLinks = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/courses', label: 'Courses' },
+  { to: '/assignments', label: 'Assignments' },
   { to: '/profile', label: 'Profile' },
   { to: '/settings', label: 'Settings' },
 ]
 
 export default function Layout() {
-  const { state } = useLMS()
+  const { state, hasPermission } = useLMS()
   const { pathname } = useLocation()
   const mainRef = useRef(null)
   const menuBtnRef = useRef(null)
   const first = useRef(true)
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const links = hasPermission('studio:access')
+    ? [
+        ...baseLinks.slice(0, 3),
+        { to: '/studio', label: 'Studio' },
+        ...baseLinks.slice(3),
+      ]
+    : baseLinks
 
   // Move focus to <main> on route change so keyboard/screen-reader users know the page changed
   useEffect(() => {

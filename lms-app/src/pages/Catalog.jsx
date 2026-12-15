@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { categories, fetchCourses, levels } from '../data'
+import { useLMS } from '../context/LMSContext'
 import CourseCard from '../components/CourseCard'
 
 export default function Catalog() {
+  const { state } = useLMS()
   const [all, setAll] = useState([])
   const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
@@ -26,7 +28,7 @@ export default function Catalog() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return all
+    return [...all, ...state.customCourses]
       .filter((c) => category === 'All' || c.category === category)
       .filter((c) => level === 'All' || c.level === level)
       .filter(
@@ -41,7 +43,7 @@ export default function Catalog() {
           ? b.lessons.length - a.lessons.length
           : a.title.localeCompare(b.title),
       )
-  }, [all, query, category, level, sort])
+  }, [all, state.customCourses, query, category, level, sort])
 
   return (
     <>

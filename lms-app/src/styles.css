@@ -416,6 +416,24 @@ main:focus {
   color: var(--muted);
   border: 1px solid var(--border);
 }
+.badge-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.badge-warn {
+  background: #d97706;
+  color: #fff;
+}
+:root[data-theme='dark'] .badge-danger,
+:root[data-theme='contrast'] .badge-danger,
+:root[data-theme='dark'] .badge-warn,
+:root[data-theme='contrast'] .badge-warn {
+  color: #000;
+}
+.center-row {
+  justify-content: center;
+  margin-top: 1rem;
+}
 
 /* ---------- Buttons & forms ---------- */
 .btn {
@@ -480,6 +498,12 @@ main:focus {
   padding: 0.8rem 1.6rem;
   font-size: 1.05rem;
 }
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  min-height: 38px;
+  font-size: 0.9rem;
+  margin-top: 0;
+}
 .link-btn {
   background: none;
   border: 0;
@@ -501,6 +525,8 @@ label {
 }
 input[type='text'],
 input[type='email'],
+input[type='tel'],
+input[type='date'],
 input[type='search'],
 textarea,
 select {
@@ -511,10 +537,24 @@ select {
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
+  max-width: 100%;
 }
 textarea {
   resize: vertical;
   min-height: 110px;
+}
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.form-grid .field {
+  min-width: 180px;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
 }
 input[type='range'] {
   width: 100%;
@@ -852,7 +892,10 @@ fieldset.plain legend {
 .profile-name {
   margin-bottom: 0.15rem;
 }
-.profile-email {
+.profile-headline {
+  margin-bottom: 0.25rem;
+}
+.profile-meta-line {
   font-size: 0.95rem;
   margin-bottom: 0.5rem;
   overflow-wrap: anywhere;
@@ -860,6 +903,82 @@ fieldset.plain legend {
 .profile-bio {
   margin-bottom: 0.75rem;
   max-width: 65ch;
+}
+.overall-progress {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.overall-progress p {
+  margin-bottom: 0.4rem;
+}
+.perm-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- Assignments ---------- */
+.stat-danger {
+  color: var(--danger);
+}
+.assignment-card {
+  border-left: 4px solid var(--border);
+}
+.assignment-overdue {
+  border-left-color: var(--danger);
+}
+.assignment-completed {
+  border-left-color: var(--success);
+  opacity: 0.88;
+}
+.assignment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.assignment-title {
+  margin: 0.25rem 0;
+}
+.assignment-title.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.assignment-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* ---------- RBAC Studio ---------- */
+.role-switch-row {
+  margin-bottom: 1rem;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+.rbac-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.rbac-table th,
+.rbac-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.rbac-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+.active-role-row {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
 
 /* ---------- Settings ---------- */
@@ -962,20 +1081,20 @@ fieldset.plain legend {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .header-inner {
     gap: 0.65rem;
   }
   .nav-link {
-    padding: 0.4rem 0.72rem;
-    font-size: 0.95rem;
+    padding: 0.4rem 0.68rem;
+    font-size: 0.92rem;
   }
   .user-name {
-    max-width: 7.5rem;
+    max-width: 7rem;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .header-inner {
     flex-direction: column;
     align-items: stretch;
@@ -1027,8 +1146,13 @@ fieldset.plain legend {
     position: static;
   }
   .course-hero,
-  .profile-summary {
+  .profile-summary,
+  .assignment-row {
     flex-direction: column;
+    align-items: stretch;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr;
   }
   .lesson-main {
     padding: 1.1rem;
@@ -1063,7 +1187,8 @@ fieldset.plain legend {
   .main {
     padding-block: 1.25rem 2.25rem;
   }
-  .filters .field {
+  .filters .field,
+  .form-grid .field {
     flex: 1 1 100%;
   }
   .list-item,
@@ -1075,7 +1200,8 @@ fieldset.plain legend {
   }
   .continue .btn,
   .quiz-cta .btn,
-  .lesson-actions .btn {
+  .lesson-actions .btn,
+  .assignment-actions .btn {
     width: 100%;
   }
   .lesson-actions > span:empty {

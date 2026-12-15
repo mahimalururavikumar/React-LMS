@@ -1,13 +1,13 @@
 import { Link, useParams } from 'react-router-dom'
-import { courses, PASS_MARK } from '../data'
+import { PASS_MARK } from '../data'
 import { useLMS } from '../context/LMSContext'
 import ProgressBar from '../components/ProgressBar'
 import NotFound from './NotFound'
 
 export default function CourseDetail() {
   const { courseId } = useParams()
+  const { state, courses, enroll, unenroll, progressOf, isCourseComplete } = useLMS()
   const course = courses.find((c) => c.id === courseId)
-  const { state, enroll, unenroll, progressOf, isCourseComplete } = useLMS()
 
   if (!course) return <NotFound />
 

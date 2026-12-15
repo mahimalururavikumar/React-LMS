@@ -419,6 +419,7 @@ export const courses = [
 ]
 
 export const categories = ['All', ...new Set(courses.map((c) => c.category))]
+export const assignmentCategories = [...new Set(courses.map((c) => c.category)), 'General']
 export const levels = ['All', 'Beginner', 'Intermediate']
 
 export const PASS_MARK = 60 // percent
@@ -426,7 +427,91 @@ export const PASS_MARK = 60 // percent
 export const profile = {
   name: 'Learner',
   email: 'learner@learnhub.dev',
+  phone: '+91 98765 43210',
+  location: 'Bengaluru, India',
+  headline: 'Frontend Engineering Learner',
   bio: 'Curious lifelong learner exploring web development and accessible design.',
+}
+
+export function getTodayIso() {
+  const d = new Date()
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+function offsetIsoDate(days) {
+  const d = new Date()
+  d.setDate(d.getDate() + days)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${y}-${m}-${day}`
+}
+
+export const initialAssignments = [
+  {
+    id: 'asg-1',
+    name: 'Audit landing page contrast & landmarks',
+    category: 'Accessibility',
+    dueDate: offsetIsoDate(-3),
+    completed: false,
+  },
+  {
+    id: 'asg-2',
+    name: 'Build reusable React Card component',
+    category: 'Development',
+    dueDate: offsetIsoDate(4),
+    completed: false,
+  },
+  {
+    id: 'asg-3',
+    name: 'Create course module outline',
+    category: 'LMS',
+    dueDate: offsetIsoDate(-1),
+    completed: true,
+  },
+]
+
+export const ROLES = [
+  {
+    id: 'student',
+    label: 'Student',
+    description: 'Enroll in courses, complete lessons, take quizzes, and manage assignments.',
+  },
+  {
+    id: 'instructor',
+    label: 'Instructor',
+    description: 'Includes all student abilities plus creating new courses in the Course Studio.',
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    description: 'Full access including creating/deleting custom courses and managing roles.',
+  },
+]
+
+export const ROLE_PERMISSIONS = {
+  student: ['course:view', 'course:enroll', 'assignment:manage', 'profile:edit'],
+  instructor: [
+    'course:view',
+    'course:enroll',
+    'assignment:manage',
+    'profile:edit',
+    'course:create',
+    'studio:access',
+  ],
+  admin: [
+    'course:view',
+    'course:enroll',
+    'assignment:manage',
+    'profile:edit',
+    'course:create',
+    'course:delete',
+    'studio:access',
+    'role:manage',
+  ],
 }
 
 // Simulated async API so the UI handles loading states like a real backend would.

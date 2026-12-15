@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { courses } from '../data'
+import { getTodayIso } from '../data'
 import { useLMS } from '../context/LMSContext'
 import ProgressBar from '../components/ProgressBar'
 
 export default function Dashboard() {
-  const { state, progressOf, isCourseComplete } = useLMS()
+  const { state, courses, progressOf, isCourseComplete } = useLMS()
 
   const enrolledCourses = courses.filter((c) => state.enrolled.includes(c.id))
   const lessonsDone = Object.values(state.completed).reduce((n, arr) => n + arr.length, 0)
@@ -13,6 +13,11 @@ export default function Dashboard() {
     ? Math.round(scores.reduce((s, x) => s + x.best, 0) / scores.length)
     : null
   const certificates = courses.filter((c) => isCourseComplete(c.id))
+  const today = getTodayIso()
+  const overdueAssignments = state.assignments.filter(
+    (a) => !a.completed && a.dueDate && a.dueDate < today,
+  ).length
+  const pendingAssignments = state.assignments.filter((a) => !a.completed).length
 
   // "Continue learning": first enrolled, not-yet-finished course
   const next = enrolledCourses.find((c) => progressOf(c.id) < 100)
@@ -23,6 +28,7 @@ export default function Dashboard() {
   const stats = [
     { label: 'Enrolled courses', value: enrolledCourses.length },
     { label: 'Lessons completed', value: lessonsDone },
+    { label: 'Pending assignments', value: pendingAssignments },
     { label: 'Average quiz score', value: avgScore === null ? '–' : `${avgScore}%` },
     { label: 'Certificates', value: certificates.length },
   ]
@@ -89,6 +95,31 @@ export default function Dashboard() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section aria-labelledby="asg-summary-h" className="section">
+        <div className="row between">
+          <h2 id="asg-summary-h">Assignments</h2>
+          <Link className="btn btn-sm" to="/assignments">
+            Manage assignments
+          </Link>
+        </div>
+        <div className="card continue">
+          <div>
+            <p className="continue-title">
+              {pendingAssignments} pending{' '}
+              {overdueAssignments > 0 && (
+                <span className="badge badge-danger">{overdueAssignments} overdue</span>
+              )}
+            </p>
+            <p className="muted">
+              Track your coursework deadlines and mark completed tasks on the Assignments page.
+            </p>
+          </div>
+          <Link className="btn btn-primary" to="/assignments">
+            View assignments
+          </Link>
+        </div>
       </section>
 
       {certificates.length > 0 && (

@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { courses } from '../data'
 import { useLMS } from '../context/LMSContext'
 import NotFound from './NotFound'
 
 export default function Certificate() {
   const { courseId } = useParams()
+  const { state, courses, isCourseComplete } = useLMS()
   const course = courses.find((c) => c.id === courseId)
-  const { state, isCourseComplete } = useLMS()
   const [date] = useState(() =>
     new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
   )

@@ -9,6 +9,9 @@ import Quiz from './pages/Quiz'
 import Certificate from './pages/Certificate'
 import Settings from './pages/Settings'
 import Profile from './pages/Profile'
+import Assignments from './pages/Assignments'
+import CourseStudio from './pages/CourseStudio'
+import RequirePermission from './components/RequirePermission'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -23,6 +26,15 @@ export default function App() {
             <Route path="courses/:courseId/lessons/:lessonId" element={<Lesson />} />
             <Route path="courses/:courseId/quiz" element={<Quiz />} />
             <Route path="courses/:courseId/certificate" element={<Certificate />} />
+            <Route path="assignments" element={<Assignments />} />
+            <Route
+              path="studio"
+              element={
+                <RequirePermission permission="studio:access">
+                  <CourseStudio />
+                </RequirePermission>
+              }
+            />
             <Route path="profile" element={<Profile />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<NotFound />} />
