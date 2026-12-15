@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
-import { courses, PASS_MARK } from '../data'
+import { courses, PASS_MARK, profile as defaultProfile } from '../data'
 
 const STORAGE_KEY = 'lms-app-state-v1'
 
 const initialState = {
-  user: { name: 'Learner' },
+  user: { ...defaultProfile },
   enrolled: [],
   completed: {}, // { [courseId]: [lessonId, ...] }
   scores: {}, // { [courseId]: { best, last, passed } }
@@ -19,6 +19,7 @@ function loadState() {
     return {
       ...initialState,
       ...saved,
+      user: { ...initialState.user, ...saved.user },
       settings: { ...initialState.settings, ...saved.settings },
     }
   } catch {
@@ -57,6 +58,8 @@ function reducer(state, action) {
     }
     case 'SET_NAME':
       return { ...state, user: { ...state.user, name: action.name } }
+    case 'UPDATE_PROFILE':
+      return { ...state, user: { ...state.user, ...action.profile } }
     case 'SET_SETTING':
       return { ...state, settings: { ...state.settings, [action.key]: action.value } }
     case 'RESET':
@@ -109,6 +112,7 @@ export function LMSProvider({ children }) {
         dispatch({ type: 'TOGGLE_LESSON', courseId, lessonId }),
       saveScore: (courseId, percent) =>
         dispatch({ type: 'SAVE_SCORE', courseId, percent }),
+      updateProfile: (profile) => dispatch({ type: 'UPDATE_PROFILE', profile }),
     }
   }, [state])
 

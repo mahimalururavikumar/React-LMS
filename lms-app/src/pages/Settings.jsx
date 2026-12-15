@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLMS } from '../context/LMSContext'
 
 export default function Settings() {
@@ -24,7 +25,10 @@ export default function Settings() {
             value={state.user.name}
             onChange={(e) => dispatch({ type: 'SET_NAME', name: e.target.value })}
           />
-          <span className="hint">Shown in the header and on your certificates.</span>
+          <span className="hint">
+            Shown in the header and on your certificates.{' '}
+            <Link to="/profile">Edit full profile (name, bio, email)</Link>.
+          </span>
         </div>
       </section>
 

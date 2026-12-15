@@ -8,6 +8,7 @@ import Lesson from './pages/Lesson'
 import Quiz from './pages/Quiz'
 import Certificate from './pages/Certificate'
 import Settings from './pages/Settings'
+import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="courses/:courseId/lessons/:lessonId" element={<Lesson />} />
             <Route path="courses/:courseId/quiz" element={<Quiz />} />
             <Route path="courses/:courseId/certificate" element={<Certificate />} />
+            <Route path="profile" element={<Profile />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<NotFound />} />
           </Route>

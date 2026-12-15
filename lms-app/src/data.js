@@ -423,6 +423,12 @@ export const levels = ['All', 'Beginner', 'Intermediate']
 
 export const PASS_MARK = 60 // percent
 
+export const profile = {
+  name: 'Learner',
+  email: 'learner@learnhub.dev',
+  bio: 'Curious lifelong learner exploring web development and accessible design.',
+}
+
 // Simulated async API so the UI handles loading states like a real backend would.
 export const fetchCourses = () =>
   new Promise((resolve) => setTimeout(() => resolve(courses), 400))

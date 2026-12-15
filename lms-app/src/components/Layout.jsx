@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLMS } from '../context/LMSContext'
 
 const links = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/courses', label: 'Courses' },
+  { to: '/profile', label: 'Profile' },
   { to: '/settings', label: 'Settings' },
 ]
 
@@ -12,7 +13,9 @@ export default function Layout() {
   const { state } = useLMS()
   const { pathname } = useLocation()
   const mainRef = useRef(null)
+  const menuBtnRef = useRef(null)
   const first = useRef(true)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Move focus to <main> on route change so keyboard/screen-reader users know the page changed
   useEffect(() => {
@@ -23,6 +26,21 @@ export default function Layout() {
     mainRef.current?.focus()
     window.scrollTo(0, 0)
   }, [pathname])
+
+  // Close mobile nav on Escape
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuBtnRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
@@ -35,26 +53,53 @@ export default function Layout() {
 
       <header className="site-header">
         <div className="container header-inner">
-          <NavLink to="/" className="brand" aria-label="LearnHub home">
-            <span aria-hidden="true">🎓</span> LearnHub
-          </NavLink>
-          <nav aria-label="Primary">
+          <div className="header-bar">
+            <NavLink to="/" className="brand" aria-label="LearnHub home" onClick={closeMenu}>
+              <span aria-hidden="true">🎓</span> LearnHub
+            </NavLink>
+
+            <div className="header-actions">
+              <NavLink
+                to="/profile"
+                className="user-chip"
+                aria-label={`Profile for ${state.user.name}`}
+                onClick={closeMenu}
+              >
+                <span className="avatar" aria-hidden="true">
+                  {state.user.name.trim().charAt(0).toUpperCase() || 'L'}
+                </span>
+                <span className="user-name">{state.user.name}</span>
+              </NavLink>
+
+              <button
+                ref={menuBtnRef}
+                type="button"
+                className="nav-toggle"
+                aria-expanded={menuOpen}
+                aria-controls="primary-nav"
+                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span>
+              </button>
+            </div>
+          </div>
+
+          <nav
+            id="primary-nav"
+            aria-label="Primary"
+            className={`primary-nav ${menuOpen ? 'is-open' : ''}`}
+          >
             <ul className="nav-list">
               {links.map((l) => (
                 <li key={l.to}>
-                  <NavLink to={l.to} end={l.end} className="nav-link">
+                  <NavLink to={l.to} end={l.end} className="nav-link" onClick={closeMenu}>
                     {l.label}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <span className="user-chip" title="Signed in user">
-            <span className="avatar" aria-hidden="true">
-              {state.user.name.trim().charAt(0).toUpperCase() || 'L'}
-            </span>
-            {state.user.name}
-          </span>
         </div>
       </header>
 
